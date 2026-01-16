@@ -31,7 +31,7 @@ training_config = {
     'eval_steps': 500,
     
     'warmup_ratio': 0.05,
-    'bf16': True, 
+    'bf16': False, 
     
     'use_4bit': False, 
 }
@@ -46,7 +46,8 @@ def get_training_args(config):
         gradient_accumulation_steps=config['gradient_accumulation_steps'],
         learning_rate=config['learning_rate'],
         warmup_ratio=config['warmup_ratio'],
-        bf16=config['bf16'],
+        bf16=False,    
+        fp16=True,      
         logging_steps=config['logging_steps'],
         save_steps=config['save_steps'],
         eval_strategy="no",

@@ -106,7 +106,7 @@ def run_training():
     # Load Model
     model = AutoModelForCausalLM.from_pretrained(
         model_name, 
-        dtype=torch.bfloat16,
+        dtype=torch.float16,
         device_map="auto"
     )
     
